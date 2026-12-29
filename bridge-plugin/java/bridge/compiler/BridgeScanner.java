@@ -1,4 +1,4 @@
-package bridge.mvn;
+package bridge.compiler;
 
 import bridge.asm.HierarchyScanner;
 import bridge.asm.TypeMap;

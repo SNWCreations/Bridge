@@ -1,7 +1,5 @@
 # Bridge ASM
-[![Build Status](https://dev.me1312.net/jenkins/job/Bridge/badge/icon)](https://dev.me1312.net/jenkins/job/Bridge/)
-[![Build Verison](https://img.shields.io/badge/dynamic/xml.svg?label=build&url=https%3A%2F%2Fdev.me1312.net%2Fmaven%2Fnet%2FME1312%2FASM%2Fbridge-plugin%2Fmaven-metadata.xml&query=%2F%2Fversioning%2Frelease&colorB=blue)](https://dev.me1312.net/jenkins/job/Bridge/)<br><br>
-Bridge is a post-compile maven plugin that injects new advanced functionality into the Java language using existing semantics. Currently, we add the following features:
+Bridge transforms compiled Java classes to add language features using existing Java semantics.
 * [**Redirection of constructors, methods, &amp; fields**](https://github.com/ME1312/Bridge/wiki/Features#bridges) *with* `@Bridge`
 * [**Unsafe native referencing of classes, constructors, methods, &amp; fields**](https://github.com/ME1312/Bridge/wiki/Features#invocations) *with* `Invocation`
 * [**Unrestricted `goto` execution jumping**](https://github.com/ME1312/Bridge/wiki/Features#jumps) *with* `Label` &amp; `Jump`
@@ -14,53 +12,26 @@ Bridge is a post-compile maven plugin that injects new advanced functionality in
 *This project can always benefit from your submission of [additional automated testing](https://github.com/ME1312/Bridge/issues/1)!*
 <br><br>
 
-```xml
-<!-- required to access the api -->
-<repositories>
-    <repository>
-        <id>ME1312.net</id>
-        <url>https://dev.me1312.net/maven</url>
-    </repository>
-</repositories>
+## Building and using Bridge
 
-<!-- required to access the maven plugin -->
-<pluginRepositories>
-    <pluginRepository>
-        <id>ME1312.net</id>
-        <url>https://dev.me1312.net/maven</url>
-    </pluginRepository>
-</pluginRepositories>
+Run `gradle build` from this directory with Gradle 9 and JDK 17 or later.
+For a Gradle project that embeds this repository at `dependency/bridge`, include the plugin build and API project in `settings.gradle.kts`.
 
-<!-- ensures the api and maven plugin use the same version -->
-<properties> <!-- don't forget to replace this value with a real build id! -->
-    <bridge.version>00w00a</bridge.version>
-</properties>
+```kotlin
+includeBuild("dependency/bridge/bridge-plugin")
+include(":bridge")
+project(":bridge").projectDir = file("dependency/bridge/bridge")
+```
 
-<!-- provides you an api to compile against that isn't required at runtime -->
-<dependencies>
-    <dependency>
-        <groupId>net.ME1312.ASM</groupId>
-        <artifactId>bridge</artifactId>
-        <version>${bridge.version}</version>
-        <scope>provided</scope>
-    </dependency>
-</dependencies>
+Apply the plugin in the Java project's `build.gradle.kts` to transform its main classes after compilation.
 
-<!-- runs a maven plugin to build your bridges -->
-<build>
-    <plugins>
-        <plugin>
-            <groupId>net.ME1312.ASM</groupId>
-            <artifactId>bridge-plugin</artifactId>
-            <version>${bridge.version}</version>
-            <executions>
-                <execution>
-                    <goals>
-                        <goal>bridge</goal>
-                    </goals>
-                </execution>
-            </executions>
-        </plugin>
-    </plugins>
-</build>
+```kotlin
+plugins {
+    java
+    id("net.me1312.bridge")
+}
+
+dependencies {
+    compileOnly(project(":bridge"))
+}
 ```

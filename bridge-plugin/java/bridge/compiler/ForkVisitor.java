@@ -1,4 +1,4 @@
-package bridge.mvn;
+package bridge.compiler;
 
 import bridge.asm.LinkedVisitor;
 import bridge.asm.QueuedVisitor;

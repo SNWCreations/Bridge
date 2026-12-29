@@ -4,7 +4,10 @@
 .DS_STORE
 
 
-# Hide generated artifacts
+# Gradle caches and build outputs in the root and modules
+.gradle/
+build/
+
+# Packaged artifacts and documentation
 /artifacts/
-/build/
 /javadoc/

@@ -1,4 +1,4 @@
-package bridge.mvn;
+package bridge.compiler;
 
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.Type;

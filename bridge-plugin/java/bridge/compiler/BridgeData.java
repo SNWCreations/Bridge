@@ -1,4 +1,4 @@
-package bridge.mvn;
+package bridge.compiler;
 
 import java.util.HashMap;
 import java.util.Iterator;

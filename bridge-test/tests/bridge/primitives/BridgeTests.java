@@ -4,7 +4,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
-public class BridgeTests {
+public class BridgeTests extends junit.framework.TestCase {
 
     public void testVoid() throws Throwable {
         access(new VoidBridge());

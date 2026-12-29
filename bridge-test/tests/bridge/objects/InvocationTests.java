@@ -2,7 +2,7 @@ package bridge.objects;
 
 import java.lang.reflect.Member;
 
-public class InvocationTests {
+public class InvocationTests extends junit.framework.TestCase {
 
     public void test() throws Throwable {
         Invocations.JUMP();
